@@ -1,37 +1,29 @@
-What I Learned from the Shopping Cart Program in C
-Introduction
+Shopping cart program                                                                                                                                                                       #include<stdio.h>
+#include<string.h>
+int main()  {
+    
+    char item[50] ="";
+    float price = 0.0f;
+    int quantity = 0;
+    char currency = '$';
+    float total = 0.0f;
 
-I learned how to create a simple Shopping Cart Program using the C programming language in Visual Studio Code (VS Code). 
-This program helped me understand how to declare variables, take user input, display information, and calculate the total price of items.
+    printf ("What item would you like to buy?:");
+    fgets (item, sizeof(item), stdin );
+    item[strlen(item)-1]='\0';
 
-Concepts I Learned
+    printf ("What is the price for each?: ");
+    scanf ("%f",&price);
 
-1. Use of Variables and Data Types
+    printf ("How many would you like?: ");
+    scanf ("%d",&quantity);
 
-I learned how to use different data types in C to store different kinds of information.
+    total = price * quantity;
+     
+    printf ("\nYou have bought %d %s/s\n",quantity,item);
+    printf ("The total is: %c %.2f", currency , total);
 
-char item – Used to store a character or a single letter representing an item.
-float price – Used to store the price of an item, including decimal values.
-int quantity – Used to store the number of items purchased.
-char currency – Used to store a single character representing a currency symbol.
-float total – Used to store the total cost of the items.
-
-2. Taking User Input
-
-I learned how to use fgets() to take input from the user. 
-It can read a line of text, including spaces, which is useful when entering an item name.
-
-3. Calculating the Total Price
-
-I learned how to calculate the total cost of the shopping cart by multiplying the price of an item by its quantity.
-
-Formula:
-
-total = price * quantity;
-
-Conclusion
-
-By creating the Shopping Cart Program, I improved my understanding of basic C programming concepts, including variables, data types, user input, output functions, and arithmetic operations. 
-This program helped me understand how programming can be used in real-life situations, such as calculating the total cost of shopping items.
+    return 0;
+}
 
 
